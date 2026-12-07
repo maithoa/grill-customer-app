@@ -51,6 +51,15 @@ before update on public.events
 for each row
 execute function public.set_updated_at();
 
+alter table public.events enable row level security;
+
+drop policy if exists events_select_public on public.events;
+create policy events_select_public
+on public.events
+for select
+to anon, authenticated
+using (true);
+
 create table if not exists public.customer_events (
   customer_id uuid not null references public.customers(id) on delete cascade,
   event_id uuid not null references public.events(id) on delete cascade,
