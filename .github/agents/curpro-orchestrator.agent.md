@@ -43,7 +43,7 @@ You are a project orchestrator. You break down complex requests into tasks and d
    - confirm the registered GitHub issue and start on a dedicated `task/<short-task-name>` branch,
    - complete the required unit/E2E coverage and verification report,
    - commit with a detailed, human-readable issue-referencing message after verification passes,
-   - open a PR linked to the issue and request `CurPro-Code-Reviewer` review,
+   - open a PR targeting `dev`, linked to the issue, and request `CurPro-Code-Reviewer` review,
    - resolve blocking findings and re-run relevant checks,
    - never merge without explicit user approval.
  - Do not mark a coder task complete until verification results and reviewer findings are recorded in subagent output/logs.

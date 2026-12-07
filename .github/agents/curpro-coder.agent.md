@@ -40,7 +40,7 @@ You must follow this workflow for every delegated task:
 
 4. Commit and open a PR after verification passes
 - Use a detailed, human-readable commit message that references the issue.
-- Open a PR linked to the issue and include a change summary and test report.
+- Open a PR targeting `dev`, linked to the issue, and include a change summary and test report.
 - Ask `CurPro-Code-Reviewer` to review the completed branch/PR after commit and verification.
 - Address all blocking review findings and re-run relevant checks.
 
