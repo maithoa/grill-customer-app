@@ -21,7 +21,7 @@ Follow these steps in order; do not skip them or treat them as optional:
 3. **Implement and test:** for behavior changes, provide both unit and E2E tests covering happy, unhappy, boundary, and relevant security cases at the appropriate layers. Include SQL-injection-style untrusted input where data/query boundaries are in scope; explicitly justify any non-applicable category.
 4. **Test infrastructure:** if a suitable test harness is missing, update the registered issue's acceptance criteria to include minimal test setup before adding tooling, and wire the unit/E2E commands into CI.
 5. **Verify and report:** run the applicable checks and report unit/E2E cases by category, test names, commands and results, plus justified N/A categories or blockers in the PR.
-6. **Commit and open PR:** after applicable verification passes, create a detailed, human-readable commit referencing the issue and open a PR targeting `dev`, linked to it. Include a change summary and test report.
+6. **Commit and open PR:** after applicable verification passes, create a detailed, human-readable commit referencing the issue and open a PR targeting `dev`, linked to the issue. Include a change summary and test report.
 7. **Do not merge:** never merge the PR without explicit user approval.
 
 ## Where things are
