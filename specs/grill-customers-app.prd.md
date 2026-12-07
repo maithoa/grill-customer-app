@@ -204,6 +204,20 @@ Success: 201 { "success": true }
 Failure: 400 | 409 (already signed up)
 ```
 
+### Current implementation follow-up
+
+The event detail page requests `GET /events/{id}`, and the Events handler supports a path ID, but `services/events/serverless.yml` currently registers only `GET /events`. Register the detail route and verify both list and detail requests through `serverless-offline` and the deployed API.
+
+### Unresolved deployment-readiness follow-up
+
+Deployment readiness is not yet demonstrated end to end. Before treating the app as production-ready:
+- Reconcile the AWS region in `docs/deploy/aws-params.md` with `docs/deploy/runbook.md` and the Serverless service defaults (`eu-north-1`).
+- Resolve the current lint failure in the BMad-managed `tea-enforce.cjs` so the CI lint/build workflow can pass.
+- Define and run automated tests for the critical event discovery and signup paths; `package.json` currently has no test script.
+- Verify the Amplify deployment configuration and required environment variables, then run the production smoke checks in the deployment runbook.
+
+The last recorded validation had `npm run build` passing and `npm run lint` failing on four errors in `tea-enforce.cjs`. The Lambda deploy workflow exists, but it does not provision Amplify or execute the production smoke checks.
+
 ---
 
 ## 10. Infrastructure
@@ -217,7 +231,7 @@ Failure: 400 | 409 (already signed up)
 provider:
   name: aws
   runtime: nodejs20.x
-  region: ap-southeast-2
+  region: eu-north-1 (default; deployment may explicitly override it)
   environment:
     SUPABASE_URL: ${ssm:/grill-customers/supabase-url}
     SUPABASE_ANON_KEY: ${ssm:/grill-customers/supabase-anon-key}
@@ -257,12 +271,26 @@ reservedConcurrency: 200
 ---
 
 ## 11. Security Considerations
-
 - Session token stored in HTTP-only, Secure, SameSite=Strict cookie via iron-session — not accessible to JavaScript.
 - Auth credentials never stored client-side.
 - Supabase Row Level Security (RLS) to be enabled; customers may only read/write their own `customer_events` rows.
 - AWS SSM stores all production secrets; no secrets in environment variables or source code.
 - CORS restricted to Amplify domain only.
+
+### Unresolved signup authorization follow-up
+
+The Signups Lambda currently uses a Supabase service-role client, which bypasses RLS, and does not validate caller ownership before writing a signup. RLS policies on `customer_events` therefore do not authorize requests through this Lambda.
+
+Before treating signup authorization as complete, a follow-up must:
+- Authenticate the caller and derive or validate their customer identity in trusted server-side code.
+- Verify that the caller may sign up the identified customer for the requested event before using the service-role client.
+- Test that unauthenticated and mismatched-customer requests are rejected while valid signup and duplicate-signup behavior remain intact.
+
+### Unresolved session-secret configuration follow-up
+
+`lib/session.ts` silently falls back to a hard-coded development password when `SESSION_SECRET` is missing or shorter than 32 characters, including in production.
+
+Before production readiness is confirmed, require a valid production `SESSION_SECRET` and fail closed when it is missing or too short. Verify the Amplify environment setting and test missing, weak, and valid secret configurations.
 
 ---
 
