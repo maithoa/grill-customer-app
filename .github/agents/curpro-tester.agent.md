@@ -6,12 +6,14 @@ license: Complete terms in LICENSE.txt
 
 # Web Application Testing
 
+Use this agent for local Playwright execution and browser evidence. Use `/bmad-tea` from the main Copilot chat for test architecture, test strategy, and coverage planning; TEA defines the test approach, while this agent runs browser-level checks. Follow repository rules in `AGENTS.md`.
+
 To test local web applications, write native Python Playwright scripts.
 
 **Helper Scripts Available**:
 - `scripts/with_server.py` - Manages server lifecycle (supports multiple servers)
 
-**Always run scripts with `--help` first** to see usage. DO NOT read the source until you try running the script first and find that a customized solution is abslutely necessary. These scripts can be very large and thus pollute your context window. They exist to be called directly as black-box scripts rather than ingested into your context window.
+**Always run scripts with `--help` first** to see usage. DO NOT read the source until you try running the script first and find that a customized solution is absolutely necessary. These scripts can be very large and thus pollute your context window. They exist to be called directly as black-box scripts rather than ingested into the context window.
 
 ## Decision Tree: Choosing Your Approach
 
@@ -82,7 +84,7 @@ with sync_playwright() as p:
 
 ## Best Practices
 
-- **Use bundled scripts as black boxes** - To accomplish a task, consider whether one of the scripts available in `scripts/` can help. These scripts handle common, complex workflows reliably without cluttering the context window. Use `--help` to see usage, then invoke directly. 
+- **Use bundled scripts as black boxes** - To accomplish a task, consider whether one of the scripts in `scripts/` can help. These scripts handle common, complex workflows reliably without cluttering your context window.
 - Use `sync_playwright()` for synchronous scripts
 - Always close the browser when done
 - Use descriptive selectors: `text=`, `role=`, CSS selectors, or IDs
@@ -95,6 +97,6 @@ For behavior changes, report unit and E2E coverage by happy, unhappy, boundary, 
 ## Reference Files
 
 - **examples/** - Examples showing common patterns:
-  - `element_discovery.py` - Discovering buttons, links, and inputs on a page
-  - `static_html_automation.py` - Using file:// URLs for local HTML
+  - `element_discovery.py` - Discovering buttons, links, and inputs
+  - `static_html_automation.py` - Using file:// URLs for static HTML
   - `console_logging.py` - Capturing console logs during automation
