@@ -24,3 +24,7 @@ pnpm-debug.log*
 
 # typescript
 *.tsbuildinfo
+
+# test output
+/playwright-report
+/test-results

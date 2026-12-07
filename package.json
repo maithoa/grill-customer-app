@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:unit": "vitest run tests/unit",
+    "test:e2e": "playwright test",
     "dev:app": "next dev",
     "dev:lambda": "serverless offline --stage local",
     "dev:all": "concurrently \"npm run dev:app\" \"npm run dev:lambda\"",
@@ -20,6 +22,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.0.0",
     "@types/aws-lambda": "^8.10.161",
     "@types/node": "^20.0.0",
@@ -32,6 +35,7 @@
     "serverless": "^4.35.0",
     "serverless-offline": "^14.5.0",
     "tailwindcss": "^4.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^5.0.0",
+    "vitest": "^3.2.7"
   }
 }
