@@ -88,6 +88,10 @@ with sync_playwright() as p:
 - Use descriptive selectors: `text=`, `role=`, CSS selectors, or IDs
 - Add appropriate waits: `page.wait_for_selector()` or `page.wait_for_timeout()`
 
+## Issue Test Coverage Report
+
+For behavior changes, report unit and E2E coverage by happy, unhappy, boundary, and relevant security cases at the appropriate test layers. Include SQL-injection-style untrusted input when data/query boundaries are in scope; state why any category is not applicable rather than omitting it. Report test names, commands, results, and blockers so the PR can carry an auditable test matrix.
+
 ## Reference Files
 
 - **examples/** - Examples showing common patterns:
