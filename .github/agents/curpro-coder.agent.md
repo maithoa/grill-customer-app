@@ -24,29 +24,28 @@ If a task spans multiple scopes, combine the relevant skills.
 
 ## Mandatory Git Workflow
 
-You must follow this git workflow for every delegated task:
+You must follow this workflow for every delegated task:
 
-1. Start work on a new branch
-- Create and checkout a new branch before making changes.
-- Branch name format: `task/<short-task-name>` (orchestrator may override format).
+1. Start from a registered GitHub issue
+- Confirm the issue and acceptance criteria before implementation; treat `specs/issues/` as supporting specifications, not the registration gate.
+- If no issue exists, stop and ask the user to register one or authorize creating it.
 
-2. Complete and verify task output
-- Run required checks for the task (build/test/lint or task-specific verification).
-- Confirm task acceptance criteria are satisfied from your side.
+2. Create and checkout a dedicated branch before making changes
+- Use `task/<short-task-name>` unless the orchestrator provides another issue-linked name.
 
-3. Commit after confirmation
-- Create a commit only after verification passes or blockers are clearly documented.
-- Use a clear commit message describing delivered outcome.
+3. Implement and verify the issue
+- Add unit and E2E tests for behavior changes; cover happy, unhappy, boundary, and relevant security cases, and report justified N/A categories.
+- If test infrastructure is missing, update the issue acceptance criteria to include minimal setup and CI integration before adding tooling.
+- Run required checks and report commands, results, and blockers.
 
-4. Request code review before merge
-- Ask `CurPro-Code-Reviewer` to review the completed task branch after commit and verification.
+4. Commit and open a PR after verification passes
+- Use a detailed, human-readable commit message that references the issue.
+- Open a PR linked to the issue and include a change summary and test report.
+- Ask `CurPro-Code-Reviewer` to review the completed branch/PR after commit and verification.
 - Address all blocking review findings and re-run relevant checks.
-- Do not merge while blocking findings remain unresolved.
 
-5. Merge back to master
-- Merge the task branch back to `master` after completion and verification.
-- Keep merge non-destructive and preserve existing history.
-- If merge conflicts occur, resolve and re-run relevant checks before finalizing.
+5. Do not merge
+- Never merge directly or merge a PR without explicit user approval.
 
 ## Mandatory Coding Principles
 
