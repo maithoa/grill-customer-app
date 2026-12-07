@@ -2,7 +2,7 @@
 
 This runbook separates human-in-the-loop (HITL) tasks from executable deploy steps.
 
-Region standard for this project: ap-southeast-2.
+Default region for this project: eu-north-1. Pass an explicit region override when a deploy intentionally uses another region.
 
 ## 1) HITL-Only Prerequisites
 
@@ -11,10 +11,10 @@ Complete these manually before deploy commands:
 1. IAM
 - Create/select an AWS deployment user or role.
 - Attach least-privilege permissions needed for CloudFormation, Lambda, API Gateway, EventBridge, SSM, CloudWatch Logs, and deployment S3 access.
-- Confirm the principal can assume/use credentials in ap-southeast-2.
+- Confirm the principal can assume/use credentials in the target region (eu-north-1 by default).
 
 2. SSM Parameter Store
-- Create/update SSM parameters in ap-southeast-2:
+- Create/update SSM parameters in the target region (eu-north-1 by default):
   - /grill-customers/supabase-url
   - /grill-customers/supabase-anon-key
   - /grill-customers/supabase-service-role-key
@@ -25,14 +25,14 @@ Complete these manually before deploy commands:
 - Capture final Amplify app domain, example:
   - https://your-real-domain.amplifyapp.com
 
-4. CORS placeholder replacement
-- Replace the placeholder origin in both serverless files with the real Amplify domain:
+4. CORS domain configuration
+- If the final Amplify domains differ from the configured dev/master domains, update both allowlists:
   - services/events/serverless.yml
   - services/signups/serverless.yml
 
 ## 2) In-Repo Config Status (already prepared)
 
-- Region pinned to ap-southeast-2.
+- Region defaults to eu-north-1 in both Serverless configs; deployments may pass an explicit region override.
 - Supabase values pulled from SSM parameters.
 - API Gateway HTTP API CORS is explicit and origin-restricted by config.
 - Events function concurrency set to PRD target where practical:
@@ -49,14 +49,14 @@ Run from repository root.
 
 ```bash
 cd services/events
-npx serverless deploy --stage prod --region ap-southeast-2
+npx serverless deploy --stage prod --region eu-north-1
 ```
 
 2. Deploy Signups service
 
 ```bash
 cd ../signups
-npx serverless deploy --stage prod --region ap-southeast-2
+npx serverless deploy --stage prod --region eu-north-1
 ```
 
 3. Return to repo root
@@ -71,10 +71,10 @@ cd ../../
 
 ```bash
 cd services/events
-npx serverless info --stage prod --region ap-southeast-2
+npx serverless info --stage prod --region eu-north-1
 
 cd ../signups
-npx serverless info --stage prod --region ap-southeast-2
+npx serverless info --stage prod --region eu-north-1
 cd ../../
 ```
 
@@ -98,10 +98,10 @@ cd ../../
 - AccessDenied during deploy:
   - Re-check IAM permissions and permission boundaries.
 - Missing SSM parameter errors:
-  - Confirm names and region ap-southeast-2.
+  - Confirm names and region eu-north-1, or the explicitly overridden target region.
   - Confirm deploy principal has ssm:GetParameter and ssm:GetParameters.
 - CORS failures:
-  - Ensure placeholder domain has been replaced in both serverless files.
+  - Verify both Serverless allowlists contain the approved Amplify domains.
   - Redeploy both services after change.
 - Provisioned concurrency errors:
   - Check account concurrency limits and retry after quota adjustment.

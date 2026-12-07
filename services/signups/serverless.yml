@@ -2,6 +2,12 @@ service: grill-customers-signups
 
 frameworkVersion: '4'
 
+stages:
+  local:
+    params:
+      supabaseUrl: ${env:SUPABASE_URL}
+      supabaseServiceRoleKey: ${env:SUPABASE_SERVICE_ROLE_KEY, env:SUPABASE_ANON_KEY}
+
 provider:
   name: aws
   runtime: nodejs20.x
@@ -20,8 +26,8 @@ provider:
         - Authorization
       allowCredentials: true
   environment:
-    SUPABASE_URL: ${env:SUPABASE_URL, ssm:/grill-customers/supabase-url}
-    SUPABASE_SERVICE_ROLE_KEY: ${env:SUPABASE_SERVICE_ROLE_KEY, env:SUPABASE_ANON_KEY, ssm:/grill-customers/supabase-service-role-key}
+    SUPABASE_URL: ${param:supabaseUrl, ssm:/grill-customers/supabase-url}
+    SUPABASE_SERVICE_ROLE_KEY: ${param:supabaseServiceRoleKey, ssm:/grill-customers/supabase-service-role-key}
 
 functions:
   signUp:
