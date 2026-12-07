@@ -1,0 +1,9 @@
+# Analyzer digest: tests, CI, and deployment
+
+Commit: `9074ffa`. Question: What automated test, CI, and deployment code paths exercise or publish these customer-facing flows?
+
+- **Load-bearing — CI:** CI runs on pushes and pull requests targeting `master` or `dev`; it installs dependencies and runs only `npm run lint` and `npm run build`. No test command appears in the workflow or root npm scripts. (`.github/workflows/ci.yml:3-11 (on) @ 9074ffa`; `.github/workflows/ci.yml:40-47 (steps) @ 9074ffa`; `package.json:5-13 (scripts) @ 9074ffa`)
+- Pinned-tree search excluding configured directories found no `tests`/`__tests__` paths, `*.test.*`/`*.spec.*` files, or Jest/Vitest/Playwright/Cypress config paths. Both Lambda packages declare only `offline` and `deploy` scripts. (`services/events/package.json:5-7 (scripts) @ 9074ffa`; `services/signups/package.json:5-7 (scripts) @ 9074ffa`)
+- **Load-bearing — Lambda deploy:** Deploy runs on pushes to `dev`/`master` affecting `services/**` or its workflow, or manual dispatch with optional `dev`/`prod` stage; it selects stage, configures AWS credentials, and deploys both services. (`.github/workflows/deploy-lambdas.yml:3-19 (on) @ 9074ffa`; `.github/workflows/deploy-lambdas.yml:41-58 (Determine stage) @ 9074ffa`; `.github/workflows/deploy-lambdas.yml:72-78 (Deploy services) @ 9074ffa`)
+- Amplify installs dependencies, builds Next.js, and publishes `.next`; Lambda configs expose `GET /events` and `POST /signups`. (`amplify.yml:2-13 (frontend) @ 9074ffa`; `services/events/serverless.yml:32-42 (functions) @ 9074ffa`; `services/signups/serverless.yml:32-46 (functions) @ 9074ffa`)
+- Local scripts run app and offline Lambdas. Runbook human-run smoke test checks event browsing, login, signup, dashboard reflection, and API/CORS responses. (`package.json:5-13 (scripts) @ 9074ffa`; `docs/deploy/runbook.md:87-95 (Smoke Test) @ 9074ffa`)
