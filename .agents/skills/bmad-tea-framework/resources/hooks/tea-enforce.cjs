@@ -80,6 +80,7 @@
 
 'use strict';
 
+/* eslint-disable @typescript-eslint/no-require-imports -- This hook is CommonJS. */
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -1254,9 +1255,9 @@ function promiseTimerSpans(source, { code, bindings }) {
 
 function timerKind(source, index, reference, binding, kind) {
   if (kind === 'py') {
-    const module = binding?.name === 'sleep' ? binding.module : null;
-    if (module === 'time' || (!binding && reference === 'time.sleep')) return 'blocking';
-    if (module === 'asyncio' || (!binding && reference === 'asyncio.sleep')) return 'yield';
+    const timerModule = binding?.name === 'sleep' ? binding.module : null;
+    if (timerModule === 'time' || (!binding && reference === 'time.sleep')) return 'blocking';
+    if (timerModule === 'asyncio' || (!binding && reference === 'asyncio.sleep')) return 'yield';
     if (reference === 'sleep' && !/\bdef\s*$/.test(source.slice(Math.max(0, index - 100), index))) return 'blocking';
   } else {
     if (isJsTimer(binding)) return 'yield';
